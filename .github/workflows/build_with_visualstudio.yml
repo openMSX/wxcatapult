@@ -126,6 +126,7 @@ jobs:
           -DestinationPath $zipName
 
     - name: Create / update CI snapshot release
+      if: github.ref == 'refs/heads/master'
       uses: softprops/action-gh-release@v2
       with:
         tag_name: wxcatapult-ci-latest
